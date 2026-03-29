@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cactus Animation Control</title>
+
+  <script type="module"
+    src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+    }
+
+    #controls {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 10;
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.2);
+    }
+
+    button {
+      margin: 5px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    model-viewer {
+      width: 100vw;
+      height: 100vh;
+      background: #111;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="controls">
+  <button id="playBtn">Проиграть анимацию</button>
+  <button id="stopBtn">Стоп</button>
+</div>
+
+<model-viewer
+  id="mv"
+  src="cactus.glb"
+  camera-controls
+  autoplay
+  animation-crossfade-duration="0"
+  shadow-intensity="1"
+  environment-image="neutral">
+</model-viewer>
+
+<script>
+(() => {
+  const mv = document.getElementById('mv');
+  const playBtn = document.getElementById('playBtn');
+  const stopBtn = document.getElementById('stopBtn');
+
+  let animations = [];
+
+  mv.addEventListener('load', () => {
+    animations = mv.availableAnimations;
+    console.log('Animations:', animations);
+
+    if (animations.length > 0) {
+      const anim222 = animations.find(name => name === '222');
+      mv.animationName = anim222 || animations[0];
+      mv.pause();
+      mv.currentTime = 0;
+    }
+  });
+
+  playBtn.addEventListener('click', () => {
+    if (animations.length > 0) {
+      const anim222 = animations.find(name => name === '222');
+      mv.animationName = anim222 || animations[0];
+      mv.currentTime = 0;
+      mv.play();
+    }
+  });
+
+  stopBtn.addEventListener('click', () => {
+    mv.pause();
+    mv.currentTime = 0;
+  });
+})();
+</script>
+
+</body>
+</html>
